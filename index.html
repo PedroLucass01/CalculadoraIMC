@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invest+ | Educação e Planejamento de Investimentos</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="hero">
+    <nav class="nav">
+      <div class="logo">Invest<span>+</span></div>
+      <div class="nav-links">
+        <a href="#simulador">Simulador</a>
+        <a href="#carteira">Carteira</a>
+        <a href="#conteudos">Conteúdos</a>
+        <button class="cta">Abrir conta</button>
+      </div>
+    </nav>
+
+    <section class="hero-content">
+      <div>
+        <p class="eyebrow">Planejamento inteligente</p>
+        <h1>Descubra quanto seu dinheiro pode render com decisões simples.</h1>
+        <p>
+          Simule metas, acompanhe o crescimento mês a mês e distribua seus aportes
+          com clareza. Tudo em um painel interativo e intuitivo.
+        </p>
+        <div class="hero-actions">
+          <button class="cta">Começar agora</button>
+          <button class="ghost">Ver conteúdos</button>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3>Resumo do mês</h3>
+        <div class="stat">
+          <span>Patrimônio atual</span>
+          <strong id="patrimonio-atual">R$ 0</strong>
+        </div>
+        <div class="stat">
+          <span>Meta alcançada</span>
+          <strong id="meta-alcancada">0%</strong>
+        </div>
+        <div class="stat">
+          <span>Próximo aporte</span>
+          <strong id="proximo-aporte">R$ 0</strong>
+        </div>
+        <button class="secondary">Ver dashboard</button>
+      </div>
+    </section>
+  </header>
+
+  <main>
+    <section id="simulador" class="section">
+      <div class="section-title">
+        <h2>Simulador de investimentos</h2>
+        <p>Informe seus valores e veja o crescimento do seu patrimônio.</p>
+      </div>
+      <div class="grid">
+        <form id="simulador-form" class="card">
+          <label>
+            Valor inicial (R$)
+            <input type="number" id="valor-inicial" min="0" value="5000" required />
+          </label>
+          <label>
+            Aporte mensal (R$)
+            <input type="number" id="aporte-mensal" min="0" value="800" required />
+          </label>
+          <label>
+            Rentabilidade anual (%)
+            <input type="number" id="rentabilidade" min="0" step="0.1" value="10" required />
+          </label>
+          <label>
+            Prazo (anos)
+            <input type="number" id="prazo" min="1" max="40" value="8" required />
+          </label>
+          <label>
+            Meta financeira (R$)
+            <input type="number" id="meta" min="0" value="150000" required />
+          </label>
+          <button type="submit" class="cta">Simular agora</button>
+        </form>
+
+        <div class="card results">
+          <h3>Resultado</h3>
+          <div class="result-item">
+            <span>Patrimônio final</span>
+            <strong id="resultado-final">R$ 0</strong>
+          </div>
+          <div class="result-item">
+            <span>Total investido</span>
+            <strong id="resultado-investido">R$ 0</strong>
+          </div>
+          <div class="result-item">
+            <span>Rendimento total</span>
+            <strong id="resultado-rendimento">R$ 0</strong>
+          </div>
+          <div class="progress">
+            <div class="progress-bar" id="barra-meta"></div>
+          </div>
+          <p class="progress-text" id="texto-meta">Meta ainda não definida.</p>
+          <div class="timeline" id="timeline"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="carteira" class="section muted">
+      <div class="section-title">
+        <h2>Monte sua carteira ideal</h2>
+        <p>Distribua os aportes de acordo com o seu perfil de risco.</p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <h3>Distribuição por classe</h3>
+          <label>
+            Renda fixa
+            <input type="range" id="renda-fixa" min="0" max="100" value="50" />
+          </label>
+          <label>
+            Fundos imobiliários
+            <input type="range" id="fiis" min="0" max="100" value="25" />
+          </label>
+          <label>
+            Ações
+            <input type="range" id="acoes" min="0" max="100" value="25" />
+          </label>
+          <p class="helper" id="distribuicao-alerta"></p>
+        </div>
+        <div class="card allocation">
+          <h3>Resumo da alocação</h3>
+          <div class="allocation-item">
+            <span>Renda fixa</span>
+            <strong id="renda-fixa-percent">50%</strong>
+          </div>
+          <div class="allocation-item">
+            <span>Fundos imobiliários</span>
+            <strong id="fiis-percent">25%</strong>
+          </div>
+          <div class="allocation-item">
+            <span>Ações</span>
+            <strong id="acoes-percent">25%</strong>
+          </div>
+          <div class="donut">
+            <div class="slice" id="slice-renda-fixa"></div>
+            <div class="slice" id="slice-fiis"></div>
+            <div class="slice" id="slice-acoes"></div>
+            <div class="donut-center">Perfil</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="conteudos" class="section">
+      <div class="section-title">
+        <h2>Conteúdos para investir melhor</h2>
+        <p>Guias rápidos e objetivos para apoiar suas decisões financeiras.</p>
+      </div>
+      <div class="grid cards-3">
+        <article class="card">
+          <h3>Reserva de emergência</h3>
+          <p>Entenda como montar sua reserva e onde deixá-la rendendo com segurança.</p>
+          <button class="ghost">Ler guia</button>
+        </article>
+        <article class="card">
+          <h3>Juros compostos</h3>
+          <p>Veja como aportes regulares ampliam o crescimento do patrimônio.</p>
+          <button class="ghost">Simular</button>
+        </article>
+        <article class="card">
+          <h3>Metas de longo prazo</h3>
+          <p>Planeje viagens, aposentadoria e educação usando metas mensuráveis.</p>
+          <button class="ghost">Planejar</button>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>
+      <h3>Invest+</h3>
+      <p>Seu copiloto para decisões financeiras conscientes.</p>
+    </div>
+    <div class="footer-links">
+      <a href="#simulador">Simulador</a>
+      <a href="#carteira">Carteira</a>
+      <a href="#conteudos">Conteúdos</a>
+    </div>
+    <p class="footer-note">© 2024 Invest+. Todos os direitos reservados.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
